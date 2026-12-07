@@ -6,7 +6,7 @@
 <title>অ্যাডমিন প্যানেল</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--green:#0f766e;--green-d:#0b5a53;--green-l:#14b8a6;--ink:#1a2b29;--muted:#5b6b68;--line:#e2ebe9;--bg:#eef4f3;--card:#fff;--red:#dc2626;--shadow:0 1px 3px rgba(13,60,55,.06),0 8px 24px rgba(13,60,55,.07)}
+  :root{--green:#4f46e5;--green-d:#3730a3;--green-l:#7c3aed;--ink:#1b1b2f;--muted:#64647e;--line:#e6e7f5;--bg:#eef0fb;--card:#fff;--red:#dc2626;--shadow:0 1px 3px rgba(49,46,129,.06),0 8px 24px rgba(49,46,129,.07)}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
   a{color:var(--green);text-decoration:none}
@@ -46,8 +46,8 @@
   .f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--green-l);box-shadow:0 0 0 3px rgba(20,184,166,.15);background:#fff}
   .f textarea{resize:vertical;min-height:70px}
 
-  .btn{background:var(--green);color:#fff;border:none;padding:13px 26px;border-radius:999px;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit}
-  .btn:hover{background:var(--green-d)}
+  .btn{background:linear-gradient(135deg,var(--green),var(--green-l));color:#fff;border:none;padding:13px 26px;border-radius:12px;font-weight:600;font-size:1rem;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(79,70,229,.28)}
+  .btn:hover{filter:brightness(1.07)}
   .btn.sm{padding:8px 16px;font-size:.88rem}
   .btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--green)}
   .btn.red{background:var(--red)} .btn.red:hover{background:#b91c1c}
@@ -65,8 +65,8 @@
   .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:auto}
   table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:680px}
   th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-  th{background:#f0faf8;color:var(--green-d);font-weight:600;position:sticky;top:0}
-  tr:hover td{background:#fafefd}
+  th{background:#f0f1fe;color:var(--green-d);font-weight:600;position:sticky;top:0}
+  tr:hover td{background:#fafaff}
   .badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:700}
   .empty{text-align:center;padding:40px;color:var(--muted)}
   .row-acts{display:flex;gap:6px}
@@ -78,13 +78,13 @@
   .modal.show{display:grid}
   .mbox{background:#fff;border-radius:18px;padding:26px;max-width:680px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
   .mbox h3{color:var(--green-d);margin-bottom:4px}
-  .mbox .close{float:right;border:none;background:#eef4f3;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem}
-  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:#f6faf9;border-radius:12px;padding:16px;margin:14px 0}
+  .mbox .close{float:right;border:none;background:#eef0fb;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:#f4f5fd;border-radius:12px;padding:16px;margin:14px 0}
   .info-grid .i small{display:block;color:var(--muted);font-size:.76rem}
   .info-grid .i b{font-size:.98rem}
   .sched{width:100%;border-collapse:collapse;margin-top:12px;font-size:.88rem}
   .sched th,.sched td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
-  .sched th{background:#f0faf8;color:var(--green-d)}
+  .sched th{background:#f0f1fe;color:var(--green-d)}
   .sec-line{border:none;border-top:1px dashed var(--line);margin:18px 0}
   .modeband{max-width:1000px;margin:0 auto;padding:8px 20px;font-size:.8rem;color:var(--muted)}
 
@@ -359,11 +359,11 @@
       +kv('জামানত',l.collateral)+kv('গ্যারান্টার',l.gname||'—')+kv('গ্যারান্টার মোবাইল',l.gphone||'—')
       +'</div>'
       +'<h3 style="font-size:1rem;margin-top:6px">🔒 জমাকৃত জামানত</h3>'
-      +'<div class="info-grid" style="background:#ecfdf5">'
+      +'<div class="info-grid" style="background:#eef0ff">'
       +kv('মাধ্যম',l.payMethod)+kv('যে নম্বর থেকে',l.payFrom)+kv('জমার পরিমাণ',l.payAmount?taka(l.payAmount):'—')+kv('TrxID',l.trxId)
       +'</div>'
-      +'<div class="f"><label>ঠিকানা</label><div style="background:#f6faf9;border-radius:10px;padding:10px">'+(l.address||'—')+'</div></div>'
-      +'<div class="f"><label>উদ্দেশ্য</label><div style="background:#f6faf9;border-radius:10px;padding:10px">'+(l.purpose||'—')+'</div></div>';
+      +'<div class="f"><label>ঠিকানা</label><div style="background:#f4f5fd;border-radius:10px;padding:10px">'+(l.address||'—')+'</div></div>'
+      +'<div class="f"><label>উদ্দেশ্য</label><div style="background:#f4f5fd;border-radius:10px;padding:10px">'+(l.purpose||'—')+'</div></div>';
 
     if(!l.status || l.status==='নতুন'){
       h+='<hr class="sec-line"><h3 style="font-size:1.05rem">✅ অনুমোদন / বাতিল</h3>'
