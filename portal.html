@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>উদ্যোক্তা অ্যাপ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#0f766e;--green-d:#0b5a53;--green-l:#14b8a6;--ink:#1a2b29;--muted:#5b6b68;--line:#e8f0ee;--bg:#f2f7f6;--card:#fff;--red:#dc2626;--shadow:0 2px 10px rgba(13,60,55,.06)}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Hind Siliguri',sans-serif;background:#dfe9e7;color:var(--ink);line-height:1.6}
+  a{color:var(--green);text-decoration:none}
+  .hide{display:none !important}
+
+  .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:86px;box-shadow:0 0 50px rgba(0,0,0,.12);overflow:hidden}
+
+  .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,var(--green-d),var(--green));padding:26px}
+  .auth .brandbig{text-align:center;color:#fff;margin-bottom:24px}
+  .auth .brandbig .lg{font-size:3rem}
+  .auth .brandbig h1{font-size:1.4rem;margin-top:6px}
+  .auth .brandbig p{opacity:.85;font-size:.9rem}
+  .auth .box{background:#fff;border-radius:22px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .switcher{display:flex;background:#eef4f3;border-radius:13px;padding:5px;margin-bottom:20px}
+  .switcher button{flex:1;border:none;background:none;padding:11px;border-radius:9px;font-family:inherit;font-weight:600;cursor:pointer;color:var(--muted);font-size:.95rem}
+  .switcher button.active{background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+  .f{margin-bottom:14px}
+  .f label{display:block;font-weight:600;font-size:.86rem;margin-bottom:5px}
+  .f input,.f textarea,.f select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;background:#fbfdfd}
+  .f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--green-l);box-shadow:0 0 0 3px rgba(20,184,166,.15);background:#fff}
+  .f textarea{resize:vertical;min-height:72px}
+  .readonly{background:#eef4f3 !important;color:var(--muted)}
+  .btn{background:var(--green);color:#fff;border:none;padding:14px 22px;border-radius:13px;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;width:100%}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.6}
+  .btn.gray{background:#e2e8e7;color:var(--ink)}
+  .btn.sm{width:auto;padding:9px 16px;border-radius:10px;font-size:.9rem}
+  .msg{font-size:.86rem;min-height:18px;margin-bottom:6px}
+  .msg.err{color:var(--red)}
+  .linkline{display:block;text-align:center;margin-top:16px;font-size:.85rem;color:#fff;opacity:.9}
+
+  .appbar{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30}
+  .appbar .ttl{font-size:1.2rem;font-weight:700}
+  .appbar .ava{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:700;font-size:1.05rem}
+
+  .screen{display:none;padding:18px 16px}
+  .screen.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .sectitle{font-size:.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 2px 10px}
+  .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+  .hcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mini{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+  .mini .ic{font-size:1.3rem}
+  .mini small{display:block;color:var(--muted);font-size:.78rem;margin-top:6px}
+  .mini b{font-size:1.35rem;color:var(--green);display:block;line-height:1.2}
+  .mini.full{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+  .mini.full .big{flex:1}
+  .mini.amber b{color:#b45309}
+
+  .welcome{background:linear-gradient(135deg,var(--green),var(--green-l));color:#fff;border-radius:18px;padding:20px;margin-bottom:16px}
+  .welcome h2{font-size:1.3rem} .welcome p{opacity:.92;font-size:.9rem}
+
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700}
+  .loanrow{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:13px}
+  .loanrow .r1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+  .loanrow .r1 .t{font-weight:700}
+  .loanrow .r1 .id{font-family:monospace;font-size:.76rem;color:var(--muted)}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kv .i small{display:block;color:var(--muted);font-size:.74rem}
+  .kv .i b{font-size:1rem}
+  .kv .i b.big{color:var(--green);font-size:1.12rem}
+  .notice{border-radius:12px;padding:12px 13px;font-size:.88rem;margin-top:12px;display:flex;gap:8px;align-items:flex-start}
+  .notice.wait{background:#fef3c7;color:#92400e}
+  .notice.ok{background:#dcfce7;color:#15803d}
+  .notice.bad{background:#fee2e2;color:#b91c1c}
+  .notice.info{background:#dbeafe;color:#1d4ed8}
+  .tap{cursor:pointer}
+  .detail{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+
+  .sched{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:4px}
+  .sched th,.sched td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+  .sched th{color:var(--muted);font-weight:600;font-size:.76rem}
+  .sched .pd{color:#15803d;font-weight:600}
+  .sched .due{color:#b45309;font-weight:600}
+  .sched tr.nextrow td{background:#fffbeb}
+
+  .instbig{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-radius:18px;padding:20px;margin-bottom:16px}
+  .instbig small{opacity:.9} .instbig .amt{font-size:2rem;font-weight:700}
+  .institem{background:var(--card);border-radius:13px;box-shadow:var(--shadow);padding:13px 15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+  .institem .l small{display:block;color:var(--muted);font-size:.76rem}
+  .institem .l b{font-size:.98rem}
+
+  .prow{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:15px;margin-bottom:11px;display:flex;align-items:center;gap:13px}
+  .prow .ic{width:42px;height:42px;border-radius:11px;background:#e6fffb;color:var(--green);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0}
+  .prow small{display:block;color:var(--muted);font-size:.76rem} .prow b{font-size:.98rem}
+
+  .empty{text-align:center;padding:40px 20px;color:var(--muted)}
+  .empty .em{font-size:2.6rem;display:block;margin-bottom:8px}
+  .loading{text-align:center;padding:30px;color:var(--muted)}
+
+  .jamanot{background:#ecfdf5;border:1px solid #bbf7d0;border-radius:14px;padding:15px;margin:6px 0 16px}
+  .jhead{font-weight:700;color:var(--green-d);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .reqtag{background:var(--red);color:#fff;font-size:.7rem;padding:2px 9px;border-radius:999px;font-weight:700}
+  .jnote{font-size:.83rem;color:#15803d;margin:8px 0 12px}
+  .paynums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pn{background:#fff;border-radius:11px;padding:10px;text-align:center}
+  .pn small{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.5px}
+  .pn b{display:block;font-family:monospace;color:var(--green-d);font-size:1rem;margin-top:3px}
+
+  .bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;height:70px;padding-bottom:env(safe-area-inset-bottom);z-index:40;box-shadow:0 -4px 20px rgba(0,0,0,.05)}
+  .bnav button{border:none;background:none;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);cursor:pointer;font-size:.72rem;font-weight:600;flex:1;padding:8px 0}
+  .bnav button .bi{font-size:1.35rem;line-height:1}
+  .bnav button.active{color:var(--green)}
+  .bnav .fab{flex:0 0 auto;margin-top:-26px;cursor:pointer;text-align:center}
+  .bnav .fab .fbtn{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-l));color:#fff;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 8px 20px rgba(15,118,110,.4)}
+  .bnav .fab span.lbl{font-size:.72rem;color:var(--muted);font-weight:600;display:block;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- AUTH -->
+  <div class="auth" id="authView">
+    <div class="brandbig">
+      <div class="lg" id="a-logo">🤝</div>
+      <h1 id="a-brand">উদ্যোক্তা অ্যাপ</h1>
+      <p>ঋণের অবস্থা হাতের মুঠোয়</p>
+    </div>
+    <div class="box">
+      <div class="switcher">
+        <button id="tabLogin" class="active" onclick="showAuth('login')">লগইন</button>
+        <button id="tabReg" onclick="showAuth('register')">নতুন অ্যাকাউন্ট</button>
+      </div>
+      <form id="loginForm">
+        <div class="f"><label>মোবাইল নম্বর</label><input name="phone" type="tel" placeholder="01XXXXXXXXX"></div>
+        <div class="f"><label>পাসওয়ার্ড</label><input name="pass" type="password" placeholder="পাসওয়ার্ড"></div>
+        <div class="msg" id="loginMsg"></div>
+        <button class="btn" type="submit">লগইন করুন</button>
+      </form>
+      <form id="regForm" class="hide">
+        <div class="f"><label>পূর্ণ নাম</label><input name="name" placeholder="আপনার নাম"></div>
+        <div class="f"><label>মোবাইল নম্বর</label><input name="phone" type="tel" placeholder="01XXXXXXXXX"></div>
+        <div class="f"><label>পাসওয়ার্ড</label><input name="pass" type="password" placeholder="কমপক্ষে ৪ অক্ষর"></div>
+        <div class="msg" id="regMsg"></div>
+        <button class="btn" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+      </form>
+    </div>
+    <a href="index.html" class="linkline">← মূল সাইটে ফিরে যান</a>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appView" class="hide">
+    <div class="appbar">
+      <div class="ttl" id="scrTitle">হোম</div>
+      <div class="ava" id="avatar">U</div>
+    </div>
+
+    <div class="screen active" id="scr-home">
+      <div class="welcome"><h2 id="h-hello"></h2><p>আপনার ঋণের সারাংশ এক নজরে</p></div>
+      <div class="hcards" id="homeCards"></div>
+      <div class="sectitle">সাম্প্রতিক আবেদন</div>
+      <div id="homeRecent"></div>
+    </div>
+
+    <div class="screen" id="scr-loans"><div id="loansList"></div></div>
+
+    <div class="screen" id="scr-apply">
+      <div class="card">
+        <form id="applyForm">
+          <div class="f"><label>পূর্ণ নাম</label><input name="name" required></div>
+          <div class="f"><label>মোবাইল নম্বর</label><input name="phone" class="readonly" readonly></div>
+          <div class="f"><label>জাতীয় পরিচয়পত্র (NID)</label><input name="nid" required></div>
+          <div class="f"><label>পেশা</label><input name="job"></div>
+          <div class="f"><label>বর্তমান ঠিকানা</label><textarea name="address" required></textarea></div>
+          <div class="f"><label>ঋণের ধরন</label><select name="type" id="applyType" required><option value="">— নির্বাচন করুন —</option></select></div>
+          <div class="f"><label>কত টাকা চান (৳)</label><input name="amount" type="number" min="1000" required></div>
+          <div class="f"><label>পরিশোধের মেয়াদ</label><select name="tenure"><option>৬ মাস</option><option>১২ মাস</option><option>১৮ মাস</option></select></div>
+          <div class="f"><label>জামানতের ধরন</label><select name="collateral" required>
+            <option value="">— নির্বাচন করুন —</option><option>সিকিউরিটি জমা (ফেরতযোগ্য)</option>
+            <option>জমির দলিল</option><option>গ্যারান্টার</option><option>স্বর্ণ / সম্পদ</option></select></div>
+          <div class="f"><label>ঋণের উদ্দেশ্য</label><textarea name="purpose" required></textarea></div>
+
+          <div class="jamanot">
+            <div class="jhead">🔒 জামানত / সিকিউরিটি জমা <span class="reqtag">আবশ্যক</span></div>
+            <p class="jnote">আবেদন জমা দেওয়ার আগে নিচের যেকোনো একটি নম্বরে জামানতের টাকা পাঠিয়ে <b>ট্রানজেকশন আইডি (TrxID)</b> লিখুন। ⚠️ কখনো পিন/OTP/পাসওয়ার্ড কাউকে দেবেন না।</p>
+            <div class="paynums">
+              <div class="pn"><small>বিকাশ</small><b id="pay-bkash">—</b></div>
+              <div class="pn"><small>নগদ</small><b id="pay-nagad">—</b></div>
+            </div>
+          </div>
+
+          <div class="f"><label>পেমেন্ট মাধ্যম <span style="color:var(--red)">*</span></label>
+            <select name="payMethod" required><option value="">— নির্বাচন করুন —</option><option>বিকাশ</option><option>নগদ</option></select></div>
+          <div class="f"><label>যে নম্বর থেকে পাঠিয়েছেন <span style="color:var(--red)">*</span></label><input name="payFrom" type="tel" placeholder="01XXXXXXXXX" required></div>
+          <div class="f"><label>জমার পরিমাণ (৳) <span style="color:var(--red)">*</span></label><input name="payAmount" type="number" min="1" required></div>
+          <div class="f"><label>ট্রানজেকশন আইডি / TrxID <span style="color:var(--red)">*</span></label><input name="trxId" placeholder="যেমন: 9FG7XXXX21" required></div>
+
+          <div class="msg" id="applyMsg"></div>
+          <button class="btn" type="submit" id="applyBtn">জামানতসহ আবেদন জমা দিন</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="screen" id="scr-inst"><div id="instContent"></div></div>
+
+    <div class="screen" id="scr-profile">
+      <div class="card" style="text-align:center">
+        <div class="ava" style="width:66px;height:66px;margin:0 auto 10px;font-size:1.6rem;background:var(--green);color:#fff" id="p-ava">U</div>
+        <h3 id="p-name"></h3><p style="color:var(--muted)" id="p-phone"></p>
+      </div>
+      <div class="sectitle">সংস্থা সম্পর্কে</div>
+      <div class="card"><p id="p-about" style="font-size:.92rem"></p></div>
+      <div class="sectitle">যোগাযোগ</div>
+      <div class="prow"><div class="ic">📞</div><div><small>হটলাইন</small><b id="p-hotline"></b></div></div>
+      <div class="prow"><div class="ic">✉️</div><div><small>ইমেইল</small><b id="p-email"></b></div></div>
+      <div class="prow"><div class="ic">📍</div><div><small>অফিস</small><b id="p-office"></b></div></div>
+      <div style="margin-top:18px"><button class="btn gray" onclick="doLogout()">🚪 লগআউট</button></div>
+    </div>
+
+    <div class="bnav">
+      <button data-scr="home" class="active" onclick="go('home')"><span class="bi">🏠</span>হোম</button>
+      <button data-scr="loans" onclick="go('loans')"><span class="bi">💰</span>আমার ঋণ</button>
+      <div class="fab" onclick="go('apply')"><div class="fbtn">＋</div><span class="lbl">আবেদন</span></div>
+      <button data-scr="inst" onclick="go('inst')"><span class="bi">📅</span>কিস্তি</button>
+      <button data-scr="profile" onclick="go('profile')"><span class="bi">👤</span>প্রোফাইল</button>
+    </div>
+  </div>
+</div>
+
+<script src="settings.js"></script>
+<script src="store.js"></script>
+<script>
+  var S = DEFAULT_SETTINGS;
+
+  // ---------- AUTH ----------
+  function showAuth(w){
+    document.getElementById('tabLogin').classList.toggle('active',w==='login');
+    document.getElementById('tabReg').classList.toggle('active',w==='register');
+    document.getElementById('loginForm').classList.toggle('hide',w!=='login');
+    document.getElementById('regForm').classList.toggle('hide',w!=='register');
+  }
+  document.getElementById('regForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var d=Object.fromEntries(new FormData(this).entries()), m=document.getElementById('regMsg'); m.className='msg err';
+    if(!d.name.trim()||!d.phone.trim()||!d.pass.trim()){ m.textContent='সব ঘর পূরণ করুন।'; return; }
+    if(d.pass.length<4){ m.textContent='পাসওয়ার্ড কমপক্ষে ৪ অক্ষর।'; return; }
+    m.className='msg'; m.textContent='অপেক্ষা করুন...';
+    try{ await DB.register(d.name, d.phone, d.pass); await openApp(); }
+    catch(err){ m.className='msg err'; m.textContent=err.message; }
+  });
+  document.getElementById('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var d=Object.fromEntries(new FormData(this).entries()), m=document.getElementById('loginMsg'); m.className='msg err';
+    if(!d.phone.trim()||!d.pass.trim()){ m.textContent='মোবাইল ও পাসওয়ার্ড দিন।'; return; }
+    m.className='msg'; m.textContent='অপেক্ষা করুন...';
+    try{ await DB.login(d.phone, d.pass); await openApp(); }
+    catch(err){ m.className='msg err'; m.textContent=err.message; }
+  });
+  function doLogout(){ clearSession(); location.reload(); }
+
+  // ---------- NAV ----------
+  var TITLES={home:'হোম',loans:'আমার ঋণ',apply:'নতুন আবেদন',inst:'কিস্তি',profile:'প্রোফাইল'};
+  function go(scr){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('scr-'+scr).classList.add('active');
+    document.querySelectorAll('.bnav button[data-scr]').forEach(b=>b.classList.toggle('active',b.dataset.scr===scr));
+    document.getElementById('scrTitle').textContent=TITLES[scr]||'';
+    if(scr==='home') renderHome();
+    if(scr==='loans') renderLoans();
+    if(scr==='inst') renderInst();
+    if(scr==='apply') prepApply();
+    window.scrollTo(0,0);
+  }
+
+  async function openApp(){
+    var u=currentUser(); if(!u){ location.reload(); return; }
+    S = await DB.getSettings();
+    document.getElementById('authView').classList.add('hide');
+    document.getElementById('appView').classList.remove('hide');
+    var initial=(u.name||'U').trim().charAt(0).toUpperCase();
+    document.getElementById('avatar').textContent=initial;
+    document.getElementById('p-ava').textContent=initial;
+    document.getElementById('h-hello').textContent='স্বাগতম, '+u.name+' 👋';
+    document.getElementById('p-name').textContent=u.name;
+    document.getElementById('p-phone').textContent=u.phone;
+    document.getElementById('p-about').textContent=S.aboutSub||'';
+    document.getElementById('p-hotline').textContent=S.hotline||'—';
+    document.getElementById('p-email').textContent=S.email||'—';
+    document.getElementById('p-office').textContent=S.office||'—';
+    go('home');
+  }
+
+  // ---------- HOME ----------
+  async function renderHome(){
+    document.getElementById('homeCards').innerHTML='<div class="loading">লোড হচ্ছে...</div>';
+    var loans; try{ loans=await DB.myLoans(); }catch(e){ document.getElementById('homeCards').innerHTML='<div class="empty">সংযোগে সমস্যা।</div>'; return; }
+    var active=loans.filter(l=>l.status==='অনুমোদিত');
+    var totalOut=active.reduce((a,l)=>a+outstanding(l),0);
+    var next=null;
+    active.forEach(l=>{ var nd=nextDue(l); if(nd && (!next || nd.dueDate<next.dueDate)) next={dueDate:nd.dueDate,amount:nd.amount,type:l.type}; });
+    var h='<div class="mini"><div class="ic">📂</div><small>মোট আবেদন</small><b>'+bn(loans.length)+'</b></div>'
+      +'<div class="mini"><div class="ic">✅</div><small>চলমান ঋণ</small><b>'+bn(active.length)+'</b></div>'
+      +'<div class="mini full amber"><div class="big"><small>মোট বকেয়া</small><b>'+taka(totalOut)+'</b></div><div class="ic" style="font-size:2rem">💳</div></div>';
+    if(next) h+='<div class="mini full"><div class="big"><small>পরবর্তী কিস্তি — '+fmtDate(next.dueDate)+'</small><b>'+taka(next.amount)+'</b></div><div class="ic" style="font-size:2rem">⏰</div></div>';
+    document.getElementById('homeCards').innerHTML=h;
+    var rec=loans.slice().reverse().slice(0,3);
+    document.getElementById('homeRecent').innerHTML = rec.length ? rec.map(miniLoan).join('')
+      : '<div class="empty"><span class="em">📭</span>এখনো কোনো আবেদন নেই।<br>নিচের ＋ বাটনে চেপে আবেদন করুন।</div>';
+  }
+  function miniLoan(l){
+    var c=statusColor(l.status);
+    return '<div class="loanrow tap" onclick="go(\'loans\')"><div class="r1"><div><span class="t">'+(l.type||'ঋণ')+'</span><br><span class="id">'+l.appId+'</span></div>'
+      +'<span class="badge" style="background:'+c.bg+';color:'+c.fg+'">'+(l.status||'নতুন')+'</span></div>'
+      +'<div class="kv"><div class="i"><small>পরিমাণ</small><b>'+taka(l.amount)+'</b></div><div class="i"><small>তারিখ</small><b>'+fmtDate(l.time)+'</b></div></div></div>';
+  }
+
+  // ---------- MY LOANS ----------
+  async function renderLoans(){
+    document.getElementById('loansList').innerHTML='<div class="loading">লোড হচ্ছে...</div>';
+    var loans; try{ loans=await DB.myLoans(); }catch(e){ document.getElementById('loansList').innerHTML='<div class="empty">সংযোগে সমস্যা।</div>'; return; }
+    loans=loans.slice().reverse();
+    document.getElementById('loansList').innerHTML = loans.length ? loans.map(fullLoan).join('')
+      : '<div class="empty"><span class="em">📭</span>এখনো কোনো আবেদন করেননি।<br>নিচের ＋ বাটনে চেপে শুরু করুন।</div>';
+  }
+  function fullLoan(l){
+    var c=statusColor(l.status);
+    var h='<div class="loanrow"><div class="r1"><div><span class="t">'+(l.type||'ঋণ')+'</span><br><span class="id">'+l.appId+'</span></div>'
+      +'<span class="badge" style="background:'+c.bg+';color:'+c.fg+'">'+(l.status||'নতুন')+'</span></div>'
+      +'<div class="kv"><div class="i"><small>আবেদনের পরিমাণ</small><b>'+taka(l.amount)+'</b></div>'
+      +'<div class="i"><small>মেয়াদ</small><b>'+(l.tenure||'—')+'</b></div></div>';
+    if(!l.status||l.status==='নতুন'){
+      h+='<div class="notice wait">⏳<span>আপনার আবেদন যাচাই করা হচ্ছে। অনুমোদন হলে এখানে বিস্তারিত দেখতে পাবেন।</span></div>';
+    }else if(l.status==='বাতিল'){
+      h+='<div class="notice bad">❌<span>দুঃখিত, আবেদনটি অনুমোদন করা যায়নি।'+(l.adminNote?' কারণ: '+l.adminNote:'')+'</span></div>';
+    }else{
+      h+='<div class="notice ok">✅<span>অভিনন্দন! আপনার ঋণ অনুমোদিত হয়েছে।</span></div>';
+      var dm=l.disburseMethod||'';
+      var line=(dm==='অফিস থেকে সংগ্রহ')?'নির্ধারিত তারিখে অফিস থেকে টাকা সংগ্রহ করুন।':'নির্ধারিত তারিখে অনলাইনে টাকা পাঠানো হবে।';
+      h+='<div class="notice info">'+(dm==='অফিস থেকে সংগ্রহ'?'🏢':'📱')+'<span><b>'+dm+'</b><br>'+line+'<br>তারিখ: <b>'+fmtDate(l.disburseDate)+'</b></span></div>';
+      h+='<div class="detail"><div class="kv">'
+        +'<div class="i"><small>অনুমোদিত</small><b class="big">'+taka(l.approvedAmount)+'</b></div>'
+        +'<div class="i"><small>বকেয়া</small><b class="big">'+taka(outstanding(l))+'</b></div></div>';
+      var nd=nextDue(l);
+      if(nd) h+='<div class="notice wait" style="margin-top:10px">⏰<span>পরবর্তী কিস্তি <b>'+taka(nd.amount)+'</b> — শেষ তারিখ <b>'+fmtDate(nd.dueDate)+'</b></span></div>';
+      else h+='<div class="notice info" style="margin-top:10px">🎉<span>সম্পূর্ণ পরিশোধিত! ধন্যবাদ।</span></div>';
+      if(l.schedule&&l.schedule.length){
+        h+='<table class="sched"><thead><tr><th>#</th><th>তারিখ</th><th>পরিমাণ</th><th>অবস্থা</th></tr></thead><tbody>';
+        var nn=nd?nd.no:-1;
+        l.schedule.forEach(s=>{ h+='<tr class="'+(s.no===nn?'nextrow':'')+'"><td>'+bn(s.no)+'</td><td>'+fmtDate(s.dueDate)+'</td><td>'+taka(s.amount)+'</td><td>'+(s.paid?'<span class="pd">✓</span>':'<span class="due">বাকি</span>')+'</td></tr>'; });
+        h+='</tbody></table>';
+      }
+      h+='</div>';
+    }
+    h+='</div>'; return h;
+  }
+
+  // ---------- INSTALLMENTS ----------
+  async function renderInst(){
+    var box=document.getElementById('instContent');
+    box.innerHTML='<div class="loading">লোড হচ্ছে...</div>';
+    var loans; try{ loans=await DB.myLoans(); }catch(e){ box.innerHTML='<div class="empty">সংযোগে সমস্যা।</div>'; return; }
+    loans=loans.filter(l=>l.schedule&&l.schedule.length);
+    if(!loans.length){ box.innerHTML='<div class="empty"><span class="em">📅</span>কোনো অনুমোদিত ঋণ নেই,<br>তাই কিস্তির সময়সূচি নেই।</div>'; return; }
+    var all=[];
+    loans.forEach(l=>l.schedule.forEach(s=>all.push(Object.assign({},s,{type:l.type,appId:l.appId}))));
+    var unpaid=all.filter(s=>!s.paid).sort((a,b)=>a.dueDate<b.dueDate?-1:1);
+    var h='';
+    if(unpaid.length){ var n=unpaid[0]; h+='<div class="instbig"><small>পরবর্তী কিস্তি — '+n.type+'</small><div class="amt">'+taka(n.amount)+'</div><small>শেষ তারিখ: <b>'+fmtDate(n.dueDate)+'</b></small></div>'; }
+    else h+='<div class="card" style="text-align:center"><div style="font-size:2.4rem">🎉</div><b>সব কিস্তি পরিশোধিত!</b></div>';
+    h+='<div class="sectitle">সব কিস্তি</div>';
+    all.sort((a,b)=>a.dueDate<b.dueDate?-1:1).forEach(s=>{
+      h+='<div class="institem"><div class="l"><small>'+s.type+' · কিস্তি '+bn(s.no)+'</small><b>'+taka(s.amount)+'</b><small>শেষ তারিখ: '+fmtDate(s.dueDate)+'</small></div>'
+        +'<span class="badge" style="background:'+(s.paid?'#dcfce7':'#fef3c7')+';color:'+(s.paid?'#15803d':'#b45309')+'">'+(s.paid?'✓ পরিশোধিত':'বাকি')+'</span></div>';
+    });
+    box.innerHTML=h;
+  }
+
+  // ---------- APPLY ----------
+  function prepApply(){
+    var u=currentUser(), f=document.getElementById('applyForm');
+    f.querySelector('[name=name]').value=u.name;
+    f.querySelector('[name=phone]').value=u.phone;
+    var sel=document.getElementById('applyType');
+    sel.innerHTML='<option value="">— নির্বাচন করুন —</option>'+['p1name','p2name','p3name'].map(k=>'<option>'+(S[k]||'')+'</option>').join('');
+    document.getElementById('pay-bkash').textContent=S.bkash||'—';
+    document.getElementById('pay-nagad').textContent=S.nagad||'—';
+    document.getElementById('applyMsg').textContent='';
+  }
+  document.getElementById('applyForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var d=Object.fromEntries(new FormData(this).entries()), m=document.getElementById('applyMsg'); m.className='msg err';
+    if(!d.name||!d.nid||!d.address||!d.type||!d.amount||!d.collateral||!d.purpose){ m.textContent='প্রয়োজনীয় সব ঘর পূরণ করুন।'; return; }
+    if(!d.payMethod||!d.payFrom.trim()||!d.payAmount||!d.trxId.trim()){ m.textContent='⚠️ জামানত জমার তথ্য (মাধ্যম, নম্বর, পরিমাণ ও TrxID) আবশ্যক — এগুলো ছাড়া আবেদন জমা হবে না।'; return; }
+    var btn=document.getElementById('applyBtn'); btn.disabled=true; m.className='msg'; m.textContent='জমা হচ্ছে...';
+    d.paySubmitted=true;
+    try{
+      var id=await DB.createLoan(d);
+      this.reset(); btn.disabled=false;
+      alert('✅ আপনার আবেদন ও জামানত তথ্য জমা হয়েছে!\nআবেদন আইডি: '+id);
+      go('loans');
+    }catch(err){ btn.disabled=false; m.className='msg err'; m.textContent=err.message; }
+  });
+
+  // ---------- INIT ----------
+  (async function(){
+    try{ S = await DB.getSettings(); }catch(e){}
+    document.getElementById('a-logo').textContent=S.logo||'🤝';
+    document.getElementById('a-brand').textContent=(S.brandName||'উদ্যোক্তা অ্যাপ');
+    document.title='উদ্যোক্তা অ্যাপ — '+(S.brandName||'');
+    if(currentUser()) await openApp();
+  })();
+</script>
+</body>
+</html>

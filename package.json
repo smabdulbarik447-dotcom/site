@@ -1,0 +1,10 @@
+{
+  "name": "ngo-loan-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NGO ঋণ আবেদন ও উদ্যোক্তা পোর্টাল — Vercel + Neon",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}
